@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Paksa redirect dari HTTP ke HTTPS secara otomatis
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Blokir akses publik ke file sensitif (.env, composer, dll)
+    <FilesMatch "^\.env|composer\.(json|lock)|package(-lock)?\.json|artisan|\.git">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+
+    # Arahkan seluruh request dari htdocs/ langsung ke folder public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ /public/$1 [L,QSA]
+</IfModule>
