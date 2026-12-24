@@ -47,7 +47,11 @@ Buka `http://127.0.0.1:8000`.
 
 ## Demo
 
-https://mediagift.lovestoblog.com
+customer
+https://mediagift-demo.lovestoblog.com
+
+admin
+https://mediagift-demo.lovestoblog.com/admin/dashboard
 
 ## Pengembang
 
